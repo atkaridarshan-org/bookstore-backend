@@ -65,7 +65,7 @@ To release:
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-The version is not edited in code: CI passes it to the Docker build as `APP_VERSION`. Deployment is handled in `platform-gitops`. Kargo puts a new release in staging by itself, then opens a pull request there; merging it deploys the same image to prod. To roll back, revert that commit in `platform-gitops`. What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-backend/releases), which CI creates after the image is published, from the titles of the merged pull requests.
+The version is not edited in code: CI passes it to the Docker build as `APP_VERSION`. Deployment is handled in `platform-gitops`. Kargo puts a new release in staging by itself, then opens a pull request there; merging it deploys the same image to prod. To roll back, first stop Kargo from moving forward again, then revert that commit, as described under [Common tasks](https://github.com/atkaridarshan-org/platform-gitops#common-tasks). What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-backend/releases), which CI creates after the image is published, from the titles of the merged pull requests.
 
 ## How the image is built
 

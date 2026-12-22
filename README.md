@@ -79,6 +79,12 @@ The version is not edited in code: CI passes it to the Docker build as `APP_VERS
 - Liveness: `GET /healthz`. It does not touch MongoDB, so a database outage makes pods unready instead of restarting them in a loop.
 - Readiness: `GET /books`, which only succeeds when MongoDB is reachable.
 
+## In the developer portal
+
+`catalog-info.yaml` registers this repo in Backstage: the `bookstore` system, this component, the `bookstore-api` API and the `bookstore-mongodb` database. The API is described in `docs/openapi.yaml`; change it together with the routes.
+
+The component's name must stay equal to the Helm release name in `platform-gitops`, because the portal finds pods by the label the chart derives from it. `mkdocs.yml` and `docs/` become the Docs tab.
+
 ## Known gaps
 
 - There are no automated tests yet; CI checks installation and syntax, and the image build.

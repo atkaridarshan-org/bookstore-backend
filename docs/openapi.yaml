@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info:
+  title: Bookstore API
+  version: 1.0.0
+  description: Stores books in MongoDB. Written by hand from `index.js` and `routes/booksRoute.js`; change both together.
+servers:
+  - url: http://localhost:8000
+    description: Local development
+security: [] # the API has no authentication
+paths:
+  /:
+    get:
+      summary: Welcome text with the running version
+      operationId: getWelcome
+      responses:
+        "200":
+          description: Welcome text
+          content:
+            text/html:
+              schema: { type: string, example: Welcome to MERN Stack Book Shop - v1.2.3 }
+  /healthz:
+    get:
+      summary: Liveness check that does not touch MongoDB
+      operationId: getHealth
+      responses:
+        "200":
+          description: The process is up
+          content:
+            text/plain:
+              schema: { type: string, example: OK }
+  /books:
+    get:
+      summary: List all books
+      operationId: listBooks
+      responses:
+        "200":
+          description: Every book, without paging
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, data]
+                properties:
+                  count: { type: integer, example: 1 }
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Book" }
+        "500": { $ref: "#/components/responses/ServerError" }
+    post:
+      summary: Create a book
+      operationId: createBook
+      requestBody: { $ref: "#/components/requestBodies/BookInput" }
+      responses:
+        "201":
+          description: The created book
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Book" }
+        "400": { $ref: "#/components/responses/MissingFields" }
+        "500": { $ref: "#/components/responses/ServerError" }
+  /books/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: MongoDB ObjectId. Anything that is not a valid ObjectId gives a 500.
+        schema: { type: string, example: 65f1c0ffee0123456789abcd }
+    get:
+      summary: Read one book
+      operationId: getBook
+      responses:
+        "200":
+          description: The book, or `null` when no book has this id
+          content:
+            application/json:
+              schema:
+                type: object
+                nullable: true
+                allOf:
+                  - $ref: "#/components/schemas/Book"
+        "500": { $ref: "#/components/responses/ServerError" }
+    put:
+      summary: Update a book
+      operationId: updateBook
+      requestBody: { $ref: "#/components/requestBodies/BookInput" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Message" }
+        "400": { $ref: "#/components/responses/MissingFields" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/ServerError" }
+    delete:
+      summary: Delete a book
+      operationId: deleteBook
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Message" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "500": { $ref: "#/components/responses/ServerError" }
+components:
+  schemas:
+    BookInput:
+      type: object
+      required: [title, author, publishYear]
+      properties:
+        title: { type: string, example: The Phoenix Project }
+        author: { type: string, example: Gene Kim }
+        publishYear: { type: number, example: 2013 }
+    Book:
+      allOf:
+        - $ref: "#/components/schemas/BookInput"
+        - type: object
+          required: [_id, createdAt, updatedAt]
+          properties:
+            _id: { type: string, example: 65f1c0ffee0123456789abcd }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+            __v: { type: integer, description: Mongoose document version }
+    Message:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+  requestBodies:
+    BookInput:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/BookInput" }
+  responses:
+    MissingFields:
+      description: One of the three fields is missing or empty
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Message" }
+    NotFound:
+      description: No book has this id
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Message" }
+    ServerError:
+      description: Invalid id, a value MongoDB rejects, or the database is unreachable
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Message" }

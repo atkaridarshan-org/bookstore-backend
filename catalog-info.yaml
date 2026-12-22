@@ -1,0 +1,53 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: bookstore
+  title: Bookstore
+  description: A web shop for managing a book catalog
+spec:
+  owner: bookstore-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bookstore-backend # must equal the Helm release name, which labels the pods
+  description: REST API that stores books in MongoDB
+  annotations:
+    github.com/project-slug: atkaridarshan-org/bookstore-backend
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: bookstore-backend
+    argocd/app-selector: backstage.io/kubernetes-id=bookstore-backend
+  tags: [nodejs, express]
+spec:
+  type: service
+  lifecycle: production
+  owner: bookstore-team
+  system: bookstore
+  providesApis: [bookstore-api]
+  dependsOn: [resource:bookstore-mongodb]
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: bookstore-api
+  description: List, read, create, update and delete books
+spec:
+  type: openapi
+  lifecycle: production
+  owner: bookstore-team
+  system: bookstore
+  definition:
+    $text: ./docs/openapi.yaml
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: bookstore-mongodb
+  description: MongoDB database that holds the books, one per environment
+  annotations:
+    backstage.io/kubernetes-id: bookstore-mongodb
+    argocd/app-selector: backstage.io/kubernetes-id=bookstore-mongodb
+spec:
+  type: database
+  owner: bookstore-team
+  system: bookstore

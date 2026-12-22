@@ -1,6 +1,6 @@
 # bookstore-backend
 
-The Bookstore REST API: an Express service that stores books in MongoDB. The `bookstore-frontend` UI calls it under `/books`.
+The Bookstore REST API: an Express service that stores books in MongoDB. The `bookstore-frontend` UI calls it under `/api/books`.
 
 Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
 
@@ -10,11 +10,11 @@ Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-back
 |---|---|---|---|
 | `GET` | `/` | | Welcome text with the running version, e.g. `... - v1.2.3` |
 | `GET` | `/healthz` | | `200` while the process is up (liveness probe) |
-| `GET` | `/books` | | `{ count, data: [book] }` |
-| `GET` | `/books/:id` | | `book` |
-| `POST` | `/books` | `{ title, author, publishYear }` | `201` and the created `book` |
-| `PUT` | `/books/:id` | `{ title, author, publishYear }` | `{ message }` |
-| `DELETE` | `/books/:id` | | `{ message }` |
+| `GET` | `/api/books` | | `{ count, data: [book] }` |
+| `GET` | `/api/books/:id` | | `book` |
+| `POST` | `/api/books` | `{ title, author, publishYear }` | `201` and the created `book` |
+| `PUT` | `/api/books/:id` | `{ title, author, publishYear }` | `{ message }` |
+| `DELETE` | `/api/books/:id` | | `{ message }` |
 
 A `book` is `{ _id, title, author, publishYear, createdAt, updatedAt }`. All three input fields are required.
 
@@ -38,7 +38,7 @@ With Docker (API and MongoDB):
 
 ```bash
 docker compose up --build
-curl localhost:8000/books
+curl localhost:8000/api/books
 ```
 
 Without Docker, against your own MongoDB:
@@ -77,7 +77,7 @@ The version is not edited in code: CI passes it to the Docker build as `APP_VERS
 ## Health checks
 
 - Liveness: `GET /healthz`. It does not touch MongoDB, so a database outage makes pods unready instead of restarting them in a loop.
-- Readiness: `GET /books`, which only succeeds when MongoDB is reachable.
+- Readiness: `GET /api/books`, which only succeeds when MongoDB is reachable.
 
 ## Known gaps
 

@@ -18,10 +18,11 @@ app.get("/", (request, response) => {
   return response.status(200).send(`Welcome to MERN Stack Book Shop - v${process.env.APP_VERSION || "dev"}`);
 });
 
-// Liveness: the process is up. Unlike /books it does not touch MongoDB, so a database outage does not restart pods.
+// Liveness: the process is up. Unlike /api/books it does not touch MongoDB, so a database outage does not restart pods.
 app.get("/healthz", (request, response) => response.sendStatus(200));
 
-app.use("/books", booksRoute);
+// Under /api so the frontend can keep its own pages under /books on the same hostname
+app.use("/api/books", booksRoute);
 
 mongoose
   .connect(mongoDBURL)

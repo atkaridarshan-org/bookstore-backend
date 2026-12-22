@@ -1,0 +1,37 @@
+# Local development: the API and its MongoDB. The frontend runs separately with `npm run dev`
+# in bookstore-frontend and talks to http://localhost:8000.
+services:
+  backend:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8000/healthz', res => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    restart: on-failure
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  mongodb:
+    image: mongo:4.4
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: on-failure
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:

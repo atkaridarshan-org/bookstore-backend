@@ -56,8 +56,8 @@ To run the UI against it, start `bookstore-frontend` with `npm run dev`; it call
 CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
 
 - Pull request: `npm ci`, a syntax check of every module, and an image build with a vulnerability report.
-- Merge to `main`: the image is published as `ghcr.io/atkaridarshan-org/bookstore-backend:main-<short sha>`, which the dev environment follows automatically.
-- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed as `ghcr.io/atkaridarshan-org/bookstore-backend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
+- Merge to `main`: the image is published to Amazon ECR as `bookstore-backend:main-<short sha>`, which the dev environment follows automatically.
+- Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed to Amazon ECR as `bookstore-backend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
 
 To release:
 

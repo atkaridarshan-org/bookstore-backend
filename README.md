@@ -28,7 +28,7 @@ All configuration comes from environment variables, so the same image runs in ev
 | `PORT` | `8000` in the image | HTTP port |
 | `LOG_LEVEL` | `info` | pino log level |
 | `NODE_ENV` | `production` in the image | Anything else switches logs to human-readable output via pino-pretty |
-| `APP_VERSION` | set at build time | Release version, reported by `GET /` |
+| `APP_VERSION` | set at build time | `X.Y.Z` for a release, `main-<short sha>` for a main build; reported by `GET /` |
 
 Logs are JSON lines on stdout in production, which the cluster's log pipeline collects.
 
@@ -56,6 +56,7 @@ To run the UI against it, start `bookstore-frontend` with `npm run dev`; it call
 CI is defined in `.github/workflows/ci.yml` and runs the org's shared pipelines from `atkaridarshan-org/ci-workflows`:
 
 - Pull request: `npm ci`, a syntax check of every module, and an image build with a vulnerability report.
+- Merge to `main`: the image is published as `ghcr.io/atkaridarshan-org/bookstore-backend:main-<short sha>`, which the dev environment follows automatically.
 - Tag `vX.Y.Z`: the image is built for amd64 and arm64, pushed as `ghcr.io/atkaridarshan-org/bookstore-backend:X.Y.Z`, scanned, given an SBOM and signed with cosign.
 
 To release:

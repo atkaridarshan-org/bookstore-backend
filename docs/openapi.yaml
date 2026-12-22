@@ -28,7 +28,7 @@ paths:
           content:
             text/plain:
               schema: { type: string, example: OK }
-  /books:
+  /api/books:
     get:
       summary: List all books
       operationId: listBooks
@@ -58,7 +58,7 @@ paths:
               schema: { $ref: "#/components/schemas/Book" }
         "400": { $ref: "#/components/responses/MissingFields" }
         "500": { $ref: "#/components/responses/ServerError" }
-  /books/{id}:
+  /api/books/{id}:
     parameters:
       - name: id
         in: path

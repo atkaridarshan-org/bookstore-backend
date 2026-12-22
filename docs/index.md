@@ -5,8 +5,8 @@ The Bookstore REST API: an Express service that stores books in MongoDB. Owned b
 ## Where it fits
 
 ```text
-browser -> shared gateway -> /books  -> bookstore-backend -> MongoDB
-                          -> /       -> bookstore-frontend
+browser -> shared gateway -> /api  -> bookstore-backend -> MongoDB
+                          -> /     -> bookstore-frontend
 ```
 
 The UI and the API share one hostname per environment, so the browser needs no cross-origin requests.
@@ -19,6 +19,6 @@ The full description is the `bookstore-api` entity in the developer portal, writ
 
 - Liveness is `GET /healthz`, which does not touch MongoDB. A database outage therefore does not restart the pods.
 - The service exits at startup if it cannot reach MongoDB, and Kubernetes restarts it until it can.
-- `GET /books/:id` answers `200` with `null` for an unknown id, while `PUT` and `DELETE` answer `404`.
+- `GET /api/books/:id` answers `200` with `null` for an unknown id, while `PUT` and `DELETE` answer `404`.
 
 Running, configuring and releasing the service are covered in the [README](https://github.com/atkaridarshan-org/bookstore-backend#readme).

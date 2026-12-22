@@ -2,7 +2,7 @@
 
 The Bookstore REST API: an Express service that stores books in MongoDB. The `bookstore-frontend` UI calls it under `/api/books`.
 
-Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
+Part of the **Bookstore** project (with `bookstore-frontend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
 
 ## API
 
@@ -65,19 +65,19 @@ To release:
 git tag v1.2.3 && git push origin v1.2.3
 ```
 
-The version is not edited in code: CI passes it to the Docker build as `APP_VERSION`. Deployment is handled in `platform-gitops`, where Kargo picks up the new tag and promotes it through dev, staging and prod.
+The version is not edited in code: CI passes it to the Docker build as `APP_VERSION`. Deployment is handled in `platform-gitops`. Kargo puts a new release in staging by itself, then opens a pull request there; merging it deploys the same image to prod. To roll back, revert that commit in `platform-gitops`. What each version changed is under [Releases](https://github.com/atkaridarshan-org/bookstore-backend/releases).
 
 ## How the image is built
 
-- Two stages: production dependencies are installed with `npm ci --omit=dev` in the first, and the runtime stage copies only those plus the source. Both stages use the same Node 22 base, so native modules match.
+- Two stages: production dependencies are installed with `npm ci --omit=dev` in the first, and the runtime stage copies only those plus the source. Both stages use the same Node 24 base, so native modules match.
 - Runs as the image's unprivileged `node` user (uid 1000), as the cluster's Pod Security and Kyverno rules require.
 - Started with `node index.js` rather than `npm start`, because npm does not pass SIGTERM on to the app and pods would take the full grace period to stop.
 - No `.env` file is copied into the image; `.dockerignore` keeps all `.env*` files out of the build context.
 
 ## Health checks
 
-- Liveness: `GET /healthz`. It does not touch MongoDB, so a database outage makes pods unready instead of restarting them in a loop.
-- Readiness: `GET /api/books`, which only succeeds when MongoDB is reachable.
+- Liveness: `GET /healthz`. It does not touch MongoDB, so a database outage does not restart running pods.
+- Readiness: `GET /healthz` too. The service starts listening only after it has connected to MongoDB, so a new pod gets no traffic before that. If the database fails later, the pods stay ready and the API answers `500`.
 
 ## In the developer portal
 
@@ -88,4 +88,4 @@ The component's name must stay equal to the Helm release name in `platform-gitop
 ## Known gaps
 
 - There are no automated tests yet; CI checks installation and syntax, and the image build.
-- Local MongoDB is `mongo:4.4` to match the cluster's current chart. Upgrading it is a separate change across both.
+- Local MongoDB is `mongo:4.4`, while the cluster runs MongoDB 7.0. The local version still has to be raised to match.

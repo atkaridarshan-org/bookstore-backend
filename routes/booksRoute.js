@@ -1,8 +1,15 @@
 import express from "express";
+import { isValidObjectId } from "mongoose";
 import { Book } from "../models/bookModel.js";
 import logger from "../logger.js";
 
 const router = express.Router();
+
+// An id MongoDB cannot parse belongs to no book
+router.param("id", (request, response, next, id) => {
+  if (!isValidObjectId(id)) return response.status(404).json({ message: "Book not found!" });
+  next();
+});
 
 router.post("/", async (request, response) => {
   try {
@@ -31,6 +38,7 @@ router.get("/", async (request, response) => {
 router.get("/:id", async (request, response) => {
   try {
     const book = await Book.findById(request.params.id);
+    if (!book) return response.status(404).json({ message: "Book not found!" });
     return response.status(200).json(book);
   } catch (error) {
     logger.error({ err: error, bookId: request.params.id }, "Failed to fetch book");

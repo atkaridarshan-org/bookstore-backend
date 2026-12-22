@@ -63,21 +63,18 @@ paths:
       - name: id
         in: path
         required: true
-        description: MongoDB ObjectId. Anything that is not a valid ObjectId gives a 500.
+        description: MongoDB ObjectId
         schema: { type: string, example: 65f1c0ffee0123456789abcd }
     get:
       summary: Read one book
       operationId: getBook
       responses:
         "200":
-          description: The book, or `null` when no book has this id
+          description: The book
           content:
             application/json:
-              schema:
-                type: object
-                nullable: true
-                allOf:
-                  - $ref: "#/components/schemas/Book"
+              schema: { $ref: "#/components/schemas/Book" }
+        "404": { $ref: "#/components/responses/NotFound" }
         "500": { $ref: "#/components/responses/ServerError" }
     put:
       summary: Update a book
@@ -145,7 +142,7 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Message" }
     ServerError:
-      description: Invalid id, a value MongoDB rejects, or the database is unreachable
+      description: A value MongoDB rejects, or the database is unreachable
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Message" }

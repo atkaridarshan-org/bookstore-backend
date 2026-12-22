@@ -19,6 +19,6 @@ The full description is the `bookstore-api` entity in the developer portal, writ
 
 - Liveness is `GET /healthz`, which does not touch MongoDB. A database outage therefore does not restart the pods.
 - The service exits at startup if it cannot reach MongoDB, and Kubernetes restarts it until it can.
-- `GET /api/books/:id` answers `200` with `null` for an unknown id, while `PUT` and `DELETE` answer `404`.
+- `GET`, `PUT` and `DELETE` on `/api/books/:id` answer `404` for an unknown or malformed id.
 
 Running, configuring and releasing the service are covered in the [README](https://github.com/atkaridarshan-org/bookstore-backend#readme).

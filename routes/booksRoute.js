@@ -13,7 +13,7 @@ router.param("id", (request, response, next, id) => {
 
 router.post("/", async (request, response) => {
   try {
-    if (!request.body.title || !request.body.author || !request.body.publishYear) {
+    if (!request.body?.title || !request.body.author || !request.body.publishYear) {
       return response.status(400).send({ message: "Send all required fields!" });
     }
     const book = await Book.create(request.body);
@@ -48,7 +48,7 @@ router.get("/:id", async (request, response) => {
 
 router.put("/:id", async (request, response) => {
   try {
-    if (!request.body.title || !request.body.author || !request.body.publishYear) {
+    if (!request.body?.title || !request.body.author || !request.body.publishYear) {
       return response.status(400).send({ message: "Send all required fields!" });
     }
     const result = await Book.findByIdAndUpdate(request.params.id, request.body);

@@ -18,7 +18,7 @@
     "mongodb": "^6.0.0",
     "mongoose": "^7.5.0",
     "pino": "^9.0.0",
-    "pino-http": "^10.0.0"
+    "pino-http": "^11.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.0.1",

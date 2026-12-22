@@ -5,6 +5,7 @@ metadata:
   title: Bookstore
   description: A web shop for managing a book catalog
 spec:
+  type: project # lets the portal's templates offer it
   owner: bookstore-team
 ---
 apiVersion: backstage.io/v1alpha1

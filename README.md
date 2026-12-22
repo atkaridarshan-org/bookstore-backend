@@ -2,7 +2,7 @@
 
 The Bookstore REST API: an Express service that stores books in MongoDB. The `bookstore-frontend` UI calls it under `/books`.
 
-Owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
+Part of the **Bookstore** project (with `bookstore-frontend` and `bookstore-backend`), owned by `bookstore-team`. CI files under `.github/` are owned by `platform-team` (see `.github/CODEOWNERS`).
 
 ## API
 

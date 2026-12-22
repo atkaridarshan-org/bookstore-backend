@@ -17,8 +17,8 @@ ENV APP_VERSION=$APP_VERSION \
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Run as the image's built-in unprivileged user (uid 1000)
-USER node
+# The image's built-in unprivileged user, node. Numeric, because Kubernetes cannot verify that a named user is not root.
+USER 1000
 
 EXPOSE 8000
 # node directly, not npm start: npm does not forward SIGTERM, which slows pod shutdown

@@ -30,7 +30,7 @@ All configuration comes from environment variables, so the same image runs in ev
 | `NODE_ENV` | `production` in the image | Anything else switches logs to human-readable output via pino-pretty |
 | `APP_VERSION` | set at build time | `X.Y.Z` for a release, `main-<short sha>` for a main build; reported by `GET /` |
 
-Logs are JSON lines on stdout in production, which the cluster's log pipeline collects.
+Logs are JSON lines on stdout in production, in the [org's log format](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md). Health checks are not logged.
 
 ## Run locally
 

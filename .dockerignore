@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.gitignore
+.env*
+docs
+Dockerfile
+docker-compose.yml
+*.md
+catalog-info.yaml
+mkdocs.yml

@@ -24,7 +24,7 @@ If it started right after a deployment, [roll back](#roll-back) first and look f
 The API runs but cannot use the database. It stays ready on purpose, so the pods look healthy.
 
 ```bash
-kubectl -n bookstore-prod logs deploy/bookstore-backend --tail=200 | grep '"level":"error"'
+kubectl -n bookstore-prod logs -l app.kubernetes.io/name=bookstore-backend --tail=200 | grep '"level":"error"'
 kubectl -n bookstore-prod get pod bookstore-mongodb-0
 kubectl -n bookstore-prod logs bookstore-mongodb-0 --tail=50
 kubectl -n bookstore-prod exec bookstore-mongodb-0 -- df -h /data/db
@@ -45,7 +45,7 @@ The API reconnects by itself once MongoDB is back.
 
 ```bash
 kubectl -n bookstore-prod describe pod -l app.kubernetes.io/name=bookstore-backend
-kubectl -n bookstore-prod logs deploy/bookstore-backend --previous
+kubectl -n bookstore-prod logs -l app.kubernetes.io/name=bookstore-backend --previous
 ```
 
 | You see | Cause |
@@ -74,6 +74,8 @@ In Grafana, open the **Logs explorer** dashboard, or use this query in Explore:
 ```
 
 ## Roll back
+
+In staging and prod, a new version of the API first runs on one of four pods. If it answers with errors or slowly there, the old version comes back by itself; see [After a rollback](https://github.com/atkaridarshan-org/platform-gitops/blob/main/docs/canary-releases.md#after-a-rollback). For a problem that this check did not notice, roll back by hand:
 
 In `platform-gitops`, revert the pull request that deployed the version. First stop Kargo from moving forward again; see [Common tasks](https://github.com/atkaridarshan-org/platform-gitops#common-tasks).
 

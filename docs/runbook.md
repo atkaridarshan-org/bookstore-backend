@@ -53,7 +53,7 @@ kubectl -n bookstore-prod logs -l app.kubernetes.io/name=bookstore-backend --pre
 | `Failed to connect to MongoDB` in the log | The API exits when it cannot reach the database at startup. Fix [the database](#the-api-answers-500); the pods recover by themselves. |
 | `CreateContainerConfigError` | The Secret `bookstore-backend-db` is missing |
 | `ImagePullBackOff` | The version does not exist in the registry |
-| No new pod, and events that mention Kyverno | The image is not signed by the shared pipeline |
+| No new pod, and events that mention Kyverno | The image, or its SBOM, is not signed by the shared pipeline |
 
 ## Nothing answers
 
